@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<title>LUMA · 粒子交互工作台</title>
+<title>LUMA 游戏动效工作台</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark;background:#0c1524}
 body{margin:0;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#e3ebfa}
@@ -34,7 +34,7 @@ iframe{display:block;position:fixed;inset:0;width:100%;height:100%;border:0;back
 <g transform="translate(80 63)"><circle r="51" fill="url(#halo)"/><circle r="44" fill="none" stroke="#f8c15a" opacity=".38"/><circle r="39" stroke="#ffdc78" opacity=".6" fill="none"/>
 <path fill="#ffe89f" d="M-67 0L-9-2 -27-26 -3-8 0-38 3-8 29-29 9-2 67 0 9 2 22 25 3 9 0 40 -3 9 -27 29 -9 2Z"/>
 <circle r="8" fill="#ffffdf"/><use href="#star" x="-34" y="-31"/><use href="#star" x="32" y="21"/><use href="#star" transform="translate(21,-41) scale(.65)"/><use href="#star" transform="translate(-39,18) scale(.55)"/><g fill="#ffcb68"><circle r="2" cx="49" cy="-14"/><circle r="1.7" cx="-9" cy="47"/><circle r="1.3" cx="-54" cy="3"/></g></g></svg>
-<h1><b>LUMA</b>粒子交互工作台</h1>
+<h1><b>LUMA</b>游戏动效工作台</h1>
 <form><label for="pass">访问密码</label><input type="password" id="pass" placeholder="请输入密码" required autocomplete="current-password" maxlength="128">
 <button type="submit">进入工作台</button><p role="status" aria-live="polite">仅在本机解锁，刷新页面后需重新输入</p></form>
 </section></main>
@@ -49,16 +49,16 @@ form.addEventListener('submit',async e=>{
  try{
   if(!globalThis.crypto?.subtle)throw Error('HTTPS');
   phase=1;
-  const resp=await fetch('./vault-abe9d31b65434b3c.bin',{credentials:'omit'});
+  const resp=await fetch('./vault-451310a28ef956aa.bin',{credentials:'omit'});
   if(!resp.ok)throw Error('load');
   const encrypted=new Uint8Array(await resp.arrayBuffer());
-  if(encrypted.length!==354731)throw Error('length');
+  if(encrypted.length!==392906)throw Error('length');
   phase=2;
   const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(input.value),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:encrypted.slice(0,16),iterations:1200000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
   const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:encrypted.slice(16,28)},key,encrypted.slice(28));
   input.value='';
-  const pane=document.createElement('iframe');pane.title='LUMA 粒子交互工作台';pane.allow='clipboard-write';
+  const pane=document.createElement('iframe');pane.title='LUMA 游戏动效工作台';pane.allow='clipboard-write';
   pane.srcdoc=new TextDecoder().decode(raw);
   document.body.replaceChildren(pane);
  }catch{
