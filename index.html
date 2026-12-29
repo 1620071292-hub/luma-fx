@@ -49,10 +49,10 @@ form.addEventListener('submit',async e=>{
  try{
   if(!globalThis.crypto?.subtle)throw Error('HTTPS');
   phase=1;
-  const resp=await fetch('./vault-451310a28ef956aa.bin',{credentials:'omit'});
+  const resp=await fetch('./vault-a864907773e1808e.bin',{credentials:'omit'});
   if(!resp.ok)throw Error('load');
   const encrypted=new Uint8Array(await resp.arrayBuffer());
-  if(encrypted.length!==392906)throw Error('length');
+  if(encrypted.length!==401185)throw Error('length');
   phase=2;
   const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(input.value),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:encrypted.slice(0,16),iterations:1200000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
